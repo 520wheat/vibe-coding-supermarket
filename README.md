@@ -1,6 +1,6 @@
-# AI Supermarket
+# vibe-coding-supermarket
 
-面向 AI 读取、检索和组合的可复用原子能力模块库。
+为日常开发提供原子能力（小功能）的 Vibe Coding 超市，面向 AI 读取、检索和组合可复用模块。
 
 ## MVP 目录
 
