@@ -1,0 +1,29 @@
+id: duration-jitter
+name: 随机时间抖动
+description: 按比例给重试等待时长或定时任务的间隔加随机偏移，分散同时触发的请求。
+version: 0.1.0
+status: experimental
+language: Go
+runtime: Go 1.22+
+dependencies: []
+source:
+  project: SRE-Buddy
+  license: Apache-2.0
+  license_file: ../LICENSE-SRE-BUDDY
+capabilities:
+  - id: jitter_duration
+    entrypoint: JitterDuration
+    inputs:
+      base: 基础时长，类型为 time.Duration
+      fraction: 抖动比例，类型为 float64，超过 1 时按 1 计算
+    output: 带随机偏移的 time.Duration，超出上限时取最大可表示时长
+constraints:
+  - 基础时长或比例为非正值时返回基础时长，比例为 NaN 时也返回基础时长。
+  - 指数退避的基础时长由调用方计算。
+entry: src/jitter.go
+example:
+  path: examples/main.go
+  command: go run ./examples
+test:
+  path: tests/jitter_test.go
+  command: go test ./...

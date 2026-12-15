@@ -1,0 +1,47 @@
+id: session-history-pagination
+name: 会话历史分页
+description: 判断何时加载旧消息，按事件 ID 合并去重，并在补页后计算滚动位置。
+version: 0.1.0
+status: experimental
+language: TypeScript
+runtime: ES2020+，示例和测试使用 Node.js 24+
+dependencies: []
+source:
+  project: SRE-Buddy
+  license: Apache-2.0
+  license_file: ../LICENSE-SRE-BUDDY
+capabilities:
+  - id: should_load_older
+    entrypoints: [shouldAutoLoadOlderOnScroll, shouldAutoLoadOlderOnWheel, shouldAutoLoadOlderInitially]
+    inputs:
+      hasOlderEvents: 是否有旧事件可加载
+      loadingOlderEvents: 旧事件的加载状态
+      scrollTop: 滚动位置，单位为像素，用于滚动和滚轮判断
+      deltaY: 滚轮垂直方向，负值代表向上
+      waitingForResponse: 是否正在等待回复，用于初始加载判断
+      scrollHeight: 内容高度，单位为像素，用于初始加载判断
+      clientHeight: 可视高度，单位为像素，用于初始加载判断
+    output: 是否应加载旧事件
+  - id: merge_event_pages
+    entrypoint: mergeSessionEventPages
+    inputs:
+      older: 已排序的旧事件页，事件可带字符串 event_id
+      newer: 已排序的较新事件页，事件可带字符串 event_id
+    output: 合并后的新数组，重复 ID 取首次出现的事件，无 ID 的事件全部保留
+  - id: preserve_scroll_position
+    entrypoint: preserveScrollTopAfterPrepend
+    inputs:
+      previousScrollTop: 补页前的滚动位置，单位为像素
+      previousAnchorOffsetTop: 同一锚点补页前的纵向偏移，单位为像素
+      nextAnchorOffsetTop: 同一锚点补页后的纵向偏移，单位为像素
+    output: 应用到滚动容器的新位置，单位为像素
+constraints:
+  - 触发阈值为 12 像素。
+  - 分页请求、游标和滚动位置的读写由调用方负责。
+entry: src/index.mts
+example:
+  path: examples/basic.mts
+  command: node examples/basic.mts
+test:
+  path: tests/basic.test.mts
+  command: node --test tests/basic.test.mts

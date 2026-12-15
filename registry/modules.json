@@ -1,4 +1,32 @@
 {
   "version": 1,
-  "modules": []
+  "modules": [
+    {
+      "id": "duration-jitter",
+      "name": "随机时间抖动",
+      "description": "给重试等待时长或定时任务间隔加随机偏移",
+      "language": "Go",
+      "version": "0.1.0",
+      "capabilities": ["jitter_duration"],
+      "manifest": "modules/duration-jitter/module.yaml"
+    },
+    {
+      "id": "selection-quote",
+      "name": "选中文本引用",
+      "description": "提取浏览器选区，生成引用预览和 Markdown 引用",
+      "language": "TypeScript",
+      "version": "0.1.0",
+      "capabilities": ["read_selection", "quote_preview", "format_quote"],
+      "manifest": "modules/selection-quote/module.yaml"
+    },
+    {
+      "id": "session-history-pagination",
+      "name": "会话历史分页",
+      "description": "滚动加载旧消息，合并事件时去重并保持当前阅读位置",
+      "language": "TypeScript",
+      "version": "0.1.0",
+      "capabilities": ["should_load_older", "merge_event_pages", "preserve_scroll_position"],
+      "manifest": "modules/session-history-pagination/module.yaml"
+    }
+  ]
 }
