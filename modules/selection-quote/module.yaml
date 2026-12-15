@@ -1,0 +1,39 @@
+id: selection-quote
+name: 选中文本引用
+description: 读取指定容器内的文本选区，生成引用预览和 Markdown 引用。
+version: 0.1.0
+status: experimental
+language: TypeScript
+runtime: 浏览器 DOM，测试使用 Node.js 24+
+dependencies: []
+source:
+  project: SRE-Buddy
+  license: Apache-2.0
+  license_file: ../LICENSE-SRE-BUDDY
+capabilities:
+  - id: read_selection
+    entrypoint: readSelection
+    inputs:
+      selection: 浏览器 Selection 对象或 null
+      container: 允许引用的 HTMLElement 容器
+    output: 去掉首尾空白的选中文本，或 null
+  - id: quote_preview
+    entrypoint: quotePreview
+    inputs:
+      text: 引用文本
+      maxChars: 预览的最大 Unicode 码点数，默认为 36，计入省略号
+    output: 折叠空白后的引用预览
+  - id: format_quote
+    entrypoint: formatQuote
+    inputs:
+      text: 引用文本
+    output: Markdown 块引用
+constraints:
+  - 选区必须是容器内的单个非空范围，两端均须位于可编辑字段之外。
+entry: src/index.mts
+example:
+  path: examples/basic.mts
+  usage: 在浏览器的引用按钮回调中调用 quoteSelectedText
+test:
+  path: tests/basic.test.mts
+  command: node --test tests/basic.test.mts
